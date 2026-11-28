@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVOLVIA AI — Learn. Evolve. Excel.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <!-- Authentication Shell -->
+  <div id="auth-shell" class="auth-shell hidden">
+    <div class="auth-card">
+      <div class="brand-mark">
+        <div class="brand-icon" aria-hidden="true">
+          <i data-lucide="graduation-cap"></i>
+        </div>
+        <div>
+          <div class="brand-title">EVOLVIA AI</div>
+          <div class="brand-tagline">Learn. Evolve. Excel.</div>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <div id="auth-alert" class="alert alert-error hidden" role="alert"></div>
+
+      <form id="auth-form" class="form-grid" novalidate>
+        <div class="field">
+          <label for="auth-email">Email address</label>
+          <input id="auth-email" class="input" type="email" autocomplete="email" required placeholder="student@example.com" />
+        </div>
+        <div class="field">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" class="input" type="password" autocomplete="current-password" required minlength="6" placeholder="Minimum 6 characters" />
+        </div>
+        <button id="auth-submit-btn" type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+          Sign In
+        </button>
+      </form>
+
+      <p style="font-size: 12px; color: var(--text-secondary); margin-top: 18px; text-align: center;">
+        Secured with Supabase Auth. Your academic records remain private to your account.
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand-mark">
+          <div class="brand-icon" aria-hidden="true">
+            <i data-lucide="graduation-cap"></i>
+          </div>
+          <div>
+            <div class="brand-title">EVOLVIA AI</div>
+            <div class="brand-tagline">Learn. Evolve. Excel.</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div>
+          <div class="nav-section-label" data-i18n="nav.main">MAIN</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item" data-route="overview">
+              <i data-lucide="layout-dashboard"></i>
+              <span data-i18n="nav.overview">Overview</span>
+            </button>
+            <button type="button" class="nav-item" data-route="academics">
+              <i data-lucide="compass"></i>
+              <span data-i18n="nav.academics">My Academics</span>
+            </button>
+            <button type="button" class="nav-item" data-route="performance">
+              <i data-lucide="bar-chart-3"></i>
+              <span data-i18n="nav.performance">Performance</span>
+            </button>
+            <button type="button" class="nav-item" data-route="assistant">
+              <i data-lucide="sparkles"></i>
+              <span data-i18n="nav.assistant">AI Assistant</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nav-section-label" data-i18n="nav.study">STUDY MANAGEMENT</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item" data-route="planner">
+              <i data-lucide="calendar-check"></i>
+              <span data-i18n="nav.planner">Study Planner</span>
+            </button>
+            <button type="button" class="nav-item" data-route="timetable">
+              <i data-lucide="clock"></i>
+              <span data-i18n="nav.timetable">Timetable</span>
+            </button>
+            <button type="button" class="nav-item" data-route="homework">
+              <i data-lucide="check-square"></i>
+              <span data-i18n="nav.homework">Homework</span>
+            </button>
+            <button type="button" class="nav-item" data-route="exams">
+              <i data-lucide="file-text"></i>
+              <span data-i18n="nav.exams">Exams</span>
+            </button>
+            <button type="button" class="nav-item" data-route="notes">
+              <i data-lucide="book-open"></i>
+              <span data-i18n="nav.notes">My Notes</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="nav-item" data-route="settings">
+          <i data-lucide="settings"></i>
+          <span data-i18n="nav.settings">Settings</span>
+        </button>
+        <button type="button" class="nav-item" data-route="profile">
+          <i data-lucide="user"></i>
+          <span data-i18n="nav.profile">Student Profile</span>
+        </button>
+        <button type="button" id="logout-btn" class="nav-item">
+          <i data-lucide="log-out"></i>
+          <span data-i18n="nav.logout">Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Open navigation menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <h1 id="page-title" class="topbar-title">Overview</h1>
+        </div>
+        <div class="topbar-actions">
+          <span id="topbar-student-pill" class="badge badge-neutral hidden"></span>
+          <button type="button" id="theme-cycle-btn" class="icon-btn" aria-label="Toggle theme" title="Switch theme">
+            <i data-lucide="sun-moon"></i>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/env.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
