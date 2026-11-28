@@ -3,5 +3,5 @@
 window.__EVOLVIA_CONFIG__ = window.__EVOLVIA_CONFIG__ || {
   SUPABASE_URL: 'https://pbwsyqhayllqyeuebrcg.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_sBsuuOLEnTDwl_N0wPLslA_lwjCvtxP',
-  API_BASE_URL: 'http://localhost:4000/api'
+  API_BASE_URL: 'https://evolvia-ai-backend.onrender.com/api'
 };
